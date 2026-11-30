@@ -1,30 +1,25 @@
 ---
 name: update-dependencies
-description: Updates the project dependencies
+description: Update project Gradle, plugin, and library dependencies.
 ---
 
-# 1. Research new updates
-1. Use https://gradle.org to search for Gradle updates, including Gradle plugins
-2. Use https://mvnrepository.com to search for dependency updates
-3. Analyze `libs.versions.toml` and `gradle-wrapper.properties`
-4. Read the comment in `libs.versions.toml` and `gradle-wrapper.properties` and honor the notes taken to
-   decide if a dependency should be updated to it's latest version or remain on a certain version for compatibility reasons
+# 1. Research updates
+1. Read `gradle/libs.versions.toml` and `gradle/wrapper/gradle-wrapper.properties`, honoring any inline comments that pin versions for compatibility.
+2. Check for newer releases:
+   - Gradle: https://gradle.org
+   - Gradle plugins: https://plugins.gradle.org
+   - Libraries: https://mvnrepository.com
+3. Prefer stable releases; when only prereleases exist, rank `rc` > `beta` > `alpha`.
 
-# 2. Update dependencies
-- Update all dependencies in `libs.versions.toml` and `gradle-wrapper.properties`
-- Always prefer stable version of dependencies, if possible
-   - Prioritize `rc` over `beta` and `alpha`
-- If Gradle fails to resolve newly released versions that are confirmed to exist, use the `--refresh-dependencies` flag (e.g., `./gradlew assembleDebug --refresh-dependencies`)
-- Add comments to `libs.versions.toml` and `gradle-wrapper.properties` on the versions you decide not to update with an explanation why (usually due to compatibility issues)
+# 2. Apply updates
+- Update every Gradle, plugin, and library version in `gradle/libs.versions.toml` and `gradle/wrapper/gradle-wrapper.properties` to its target release.
+- When pinning a version below latest (for example, for compatibility), add an inline comment explaining why.
+- Completion check: every Gradle, plugin, and library version in both files is either at its latest available release or paired with an inline comment explaining the pin.
 
-# 3. Verify updates
-1. Run `./gradlew run` and fix any compilation errors
+# 3. Verify
+- Run `./gradlew run` and fix any compilation errors.
+- If Gradle fails to resolve a newly released version confirmed to exist, retry with `--refresh-dependencies` (for example, `./gradlew run --refresh-dependencies`).
 
-# 4. Verify that all potential version updates have been addressed
-Verify that all versions in `libs.versions.toml` and `gradle-wrapper.properties` that have a newer version available
-either are at their latest version or has a comment explaining why it wasn't updated
-
-# 5. Final step
-- Summarize all changes in `libs.versions.toml` and `gradle-wrapper.properties` and let the user approve them
-- When approved create a commit for the changes with title "Update dependencies"
-- Push the changes
+# 4. Approve, commit, and push
+- Summarize all changes in `gradle/libs.versions.toml` and `gradle/wrapper/gradle-wrapper.properties` and wait for user approval.
+- Once approved, commit with title `Update dependencies` and push.
